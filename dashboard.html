@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>AscendID — Student Dashboard</title>
+  <meta name="description" content="Your AscendID Digital Passport — AI-verified credentials, trust score, and achievement timeline."/>
+  <link rel="stylesheet" href="styles.css"/>
+  <link rel="stylesheet" href="dashboard.css"/>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/blueimp-md5/2.19.0/js/md5.min.js"></script>
+</head>
+<body>
+<canvas id="bg-canvas"></canvas>
+
+<!-- NAVBAR -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none">
+      <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" fill="none" stroke="#00FFFF" stroke-width="1.5"/>
+      <polygon points="18,7 29,13 29,23 18,29 7,23 7,13" fill="none" stroke="#FFD700" stroke-width="1"/>
+      <circle cx="18" cy="18" r="5" fill="none" stroke="#00FFFF" stroke-width="1.5"/>
+    </svg>
+    <span class="nav-logo-text">ASCENDID</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="index.html">← Home</a></li>
+    <li><a href="#passport">Passport</a></li>
+    <li><a href="#credentials">Credentials</a></li>
+    <li><a href="#activity">Activity</a></li>
+    <li><a href="#" class="nav-cta" id="share-btn">Share Passport</a></li>
+  </ul>
+</nav>
+
+<!-- DASHBOARD LAYOUT -->
+<div class="dash-layout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="sidebar-profile">
+      <div class="sb-avatar-wrap">
+        <div class="sb-avatar">
+          <svg width="50" height="50" viewBox="0 0 50 50">
+            <circle cx="25" cy="18" r="10" fill="#00FFFF" opacity="0.25"/>
+            <ellipse cx="25" cy="42" rx="16" ry="9" fill="#00FFFF" opacity="0.15"/>
+          </svg>
+        </div>
+        <div class="sb-avatar-ring"></div>
+        <div class="sb-status-dot"></div>
+      </div>
+      <div class="sb-info">
+        <p class="sb-name" id="sidebar-name">Loading...</p>
+        <p class="sb-role" id="sidebar-bio">Fetching profile...</p>
+        <span class="badge badge-cyan" style="font-size:0.68rem;" id="sidebar-location">Location</span>
+      </div>
+    </div>
+
+    <div class="sb-score-block">
+      <div class="sb-score-label">AI Trust Score</div>
+      <div class="sb-score-ring-wrap">
+        <svg viewBox="0 0 120 120" width="120" height="120">
+          <circle cx="60" cy="60" r="50" fill="none" stroke="#1a1a2e" stroke-width="10"/>
+          <circle cx="60" cy="60" r="50" fill="none" stroke="url(#scoreGrad)" stroke-width="10"
+            stroke-dasharray="314" stroke-dashoffset="31.4" stroke-linecap="round"
+            transform="rotate(-90 60 60)" id="score-arc"/>
+          <defs>
+            <linearGradient id="scoreGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+              <stop offset="0%" stop-color="#00FFFF"/>
+              <stop offset="100%" stop-color="#FFD700"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div class="sb-score-inner">
+          <span class="sb-score-val" id="sidebar-score-val">0.0</span>
+          <span class="sb-score-max">/10</span>
+        </div>
+      </div>
+      <div class="sb-score-rank">
+        <span class="badge badge-gold">🏅 Top 2% Globally</span>
+      </div>
+      <div class="sb-sub-scores">
+        <div class="sub-score-row">
+          <span>Academic</span>
+          <div class="sub-bar"><div style="width:96%"></div></div>
+          <span class="sub-val">9.6</span>
+        </div>
+        <div class="sub-score-row">
+          <span>Skills</span>
+          <div class="sub-bar"><div style="width:92%"></div></div>
+          <span class="sub-val">9.2</span>
+        </div>
+        <div class="sub-score-row">
+          <span>Projects</span>
+          <div class="sub-bar"><div style="width:98%"></div></div>
+          <span class="sub-val">9.8</span>
+        </div>
+        <div class="sub-score-row">
+          <span>Leadership</span>
+          <div class="sub-bar"><div style="width:88%"></div></div>
+          <span class="sub-val">8.8</span>
+        </div>
+      </div>
+    </div>
+
+    <nav class="sb-nav">
+      <a href="#passport" class="sb-nav-item active" id="sbnav-passport">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/></svg>
+        Digital Passport
+      </a>
+      <a href="#credentials" class="sb-nav-item" id="sbnav-creds">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        Credentials
+        <span class="sb-nav-count">3</span>
+      </a>
+      <a href="#activity" class="sb-nav-item" id="sbnav-activity">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Activity
+      </a>
+      <a href="#" class="sb-nav-item" id="sbnav-settings">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 00.33 1.82l.06.06a2 2 0 010 2.83 2 2 0 01-2.83 0l-.06-.06a1.65 1.65 0 00-1.82-.33 1.65 1.65 0 00-1 1.51V21a2 2 0 01-4 0v-.09A1.65 1.65 0 009 19.4a1.65 1.65 0 00-1.82.33l-.06.06a2 2 0 01-2.83-2.83l.06-.06A1.65 1.65 0 004.68 15a1.65 1.65 0 00-1.51-1H3a2 2 0 010-4h.09A1.65 1.65 0 004.6 9a1.65 1.65 0 00-.33-1.82l-.06-.06a2 2 0 012.83-2.83l.06.06A1.65 1.65 0 009 4.68a1.65 1.65 0 001-1.51V3a2 2 0 014 0v.09a1.65 1.65 0 001 1.51 1.65 1.65 0 001.82-.33l.06-.06a2 2 0 012.83 2.83l-.06.06A1.65 1.65 0 0019.4 9a1.65 1.65 0 001.51 1H21a2 2 0 010 4h-.09a1.65 1.65 0 00-1.51 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+  </aside>
+
+  <!-- MAIN CONTENT -->
+  <main class="dash-main">
+
+    <!-- TOP BAR -->
+    <div class="dash-topbar">
+      <div>
+        <p class="dash-greeting" id="topbar-greeting">Good evening 👋</p>
+        <p class="dash-date" id="topbar-date">Loading data...</p>
+      </div>
+      <div class="topbar-actions">
+        <button class="btn btn-outline" id="refresh-btn" style="padding:10px 18px;font-size:0.85rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M20.49 15a9 9 0 11-2.12-9.36L23 10"/></svg>
+          Refresh Score
+        </button>
+        <button class="btn btn-primary" id="download-btn" style="padding:10px 18px;font-size:0.85rem;">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 01-2 2H5a2 2 0 01-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+          Download Passport
+        </button>
+      </div>
+    </div>
+
+    <!-- STAT CARDS ROW -->
+    <div class="dash-stats-row">
+      <div class="ds-card card">
+        <div class="ds-icon ds-icon--cyan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00FFFF" stroke-width="1.8"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <div class="ds-info">
+          <span class="ds-val">3</span>
+          <span class="ds-label">Verified Credentials</span>
+        </div>
+      </div>
+      <div class="ds-card card">
+        <div class="ds-icon ds-icon--gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.8"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+        </div>
+        <div class="ds-info">
+          <span class="ds-val" style="color:var(--gold);">9.8</span>
+          <span class="ds-label">Trust Score</span>
+        </div>
+      </div>
+      <div class="ds-card card">
+        <div class="ds-icon ds-icon--cyan">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#00FFFF" stroke-width="1.8"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="ds-info">
+          <span class="ds-val">47</span>
+          <span class="ds-label">Profile Views</span>
+        </div>
+      </div>
+      <div class="ds-card card">
+        <div class="ds-icon ds-icon--gold">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.8"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="ds-info">
+          <span class="ds-val" style="color:var(--gold);">Top 2%</span>
+          <span class="ds-label">Global Rank</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIGITAL PASSPORT CARD -->
+    <section id="passport" class="dash-section">
+      <div class="section-label">Digital Passport</div>
+      <div class="passport-card card">
+        <div class="pc-scan-line"></div>
+        <div class="pc-bg-hex"></div>
+        <div class="pc-left">
+          <div class="pc-header">
+            <span class="badge badge-green"><span class="live-dot" style="width:6px;height:6px;"></span>VERIFIED & ACTIVE</span>
+            <span class="font-orbitron" style="font-size:0.6rem;color:var(--text-muted);letter-spacing:2px;">ASCENDID DIGITAL PASSPORT</span>
+          </div>
+          <div class="pc-identity">
+            <div class="pc-avatar" id="passport-avatar">
+              <svg width="64" height="64" viewBox="0 0 64 64">
+                <circle cx="32" cy="22" r="13" fill="#00FFFF" opacity="0.2"/>
+                <ellipse cx="32" cy="54" rx="20" ry="11" fill="#00FFFF" opacity="0.12"/>
+              </svg>
+              <div class="pc-avatar-rings">
+                <div class="pc-ring pc-ring-1"></div>
+                <div class="pc-ring pc-ring-2"></div>
+              </div>
+            </div>
+            <div class="pc-id-details">
+              <h2 class="pc-name" id="passport-name">Loading...</h2>
+              <p class="pc-inst" id="passport-bio">Fetching profile...</p>
+              <p class="pc-inst" style="color:var(--text-muted);" id="passport-location">Location</p>
+              <div class="pc-id-row" id="passport-badges-container" style="flex-wrap: wrap; gap: 4px;">
+                <!-- Verified badges injected here -->
+              </div>
+            </div>
+          </div>
+          <div class="pc-meta-row">
+            <div class="pc-meta-item">
+              <span class="pcm-label">Issued</span>
+              <span class="pcm-val">Jan 15, 2024</span>
+            </div>
+            <div class="pc-meta-item">
+              <span class="pcm-label">Valid Until</span>
+              <span class="pcm-val">Dec 31, 2026</span>
+            </div>
+            <div class="pc-meta-item">
+              <span class="pcm-label">Chain ID</span>
+              <span class="pcm-val font-orbitron" style="font-size:0.7rem;">0xA3F…9C2</span>
+            </div>
+            <div class="pc-meta-item">
+              <span class="pcm-label">Last Synced</span>
+              <span class="pcm-val">2h ago</span>
+            </div>
+          </div>
+        </div>
+        <div class="pc-right">
+          <div class="pc-score-display">
+            <svg viewBox="0 0 140 140" width="140" height="140">
+              <circle cx="70" cy="70" r="58" fill="none" stroke="#1a1a2e" stroke-width="10"/>
+              <circle cx="70" cy="70" r="58" fill="none" stroke="url(#pg)" stroke-width="10"
+                stroke-dasharray="364" stroke-dashoffset="36.4" stroke-linecap="round"
+                transform="rotate(-90 70 70)"/>
+              <defs>
+                <linearGradient id="pg" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#00FFFF"/>
+                  <stop offset="100%" stop-color="#FFD700"/>
+                </linearGradient>
+              </defs>
+            </svg>
+            <div class="pc-score-inner">
+              <span class="pc-score-val font-orbitron" id="passport-score-val">0.0</span>
+              <span class="pc-score-label">AI Trust Score</span>
+              <span class="badge badge-gold" style="font-size:0.65rem;" id="passport-score-badge">UNVERIFIED</span>
+            </div>
+          </div>
+          <div class="pc-qr-section">
+            <div class="qr-grid-lg" id="qr-grid-lg"></div>
+            <div>
+              <p class="font-orbitron" style="font-size:0.58rem;letter-spacing:2px;color:var(--text-muted);margin-bottom:4px;">SCAN TO VERIFY</p>
+              <p style="font-size:0.72rem;color:var(--text-muted);">ascendid.io/v/AID-2024-0347</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+    <!-- VERIFICATION HUB -->
+    <section id="verification-hub" class="dash-section">
+      <div class="section-label">Verification Hub</div>
+      <div class="vh-grid">
+        
+        <!-- GitHub Verification -->
+        <div class="vh-card card" id="vh-github">
+          <div class="vh-icon" style="color:#fff;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+          </div>
+          <h3 class="vh-title">GitHub Profile</h3>
+          <p class="vh-desc">Verify your repositories and followers.</p>
+          <div class="vh-form" id="form-github">
+            <input type="text" id="input-github" class="vh-input" placeholder="Enter GitHub Username" value="mishratanu">
+            <button class="btn btn-outline vh-btn" id="btn-github">Verify</button>
+          </div>
+          <div class="vh-status" id="status-github"></div>
+        </div>
+
+        <!-- ORCID Verification -->
+        <div class="vh-card card" id="vh-orcid">
+          <div class="vh-icon" style="color:#A6CE39;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+          </div>
+          <h3 class="vh-title">ORCID Academic</h3>
+          <p class="vh-desc">Verify your publications and works.</p>
+          <div class="vh-form" id="form-orcid">
+            <input type="text" id="input-orcid" class="vh-input" placeholder="0000-0000-0000-0000">
+            <button class="btn btn-outline vh-btn" id="btn-orcid">Verify</button>
+          </div>
+          <div class="vh-status" id="status-orcid"></div>
+        </div>
+
+        <!-- DEV.to Verification -->
+        <div class="vh-card card" id="vh-devto">
+          <div class="vh-icon" style="color:#fff;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 3h20v18H2z"></path><path d="M6 8v8h4a4 4 0 000-8H6z"></path><path d="M14 8v8h4"></path><path d="M14 12h4"></path></svg>
+          </div>
+          <h3 class="vh-title">DEV.to Writer</h3>
+          <p class="vh-desc">Verify your tech articles and reach.</p>
+          <div class="vh-form" id="form-devto">
+            <input type="text" id="input-devto" class="vh-input" placeholder="Enter DEV.to Username">
+            <button class="btn btn-outline vh-btn" id="btn-devto">Verify</button>
+          </div>
+          <div class="vh-status" id="status-devto"></div>
+        </div>
+
+        <!-- Gravatar Verification -->
+        <div class="vh-card card" id="vh-gravatar">
+          <div class="vh-icon" style="color:#1E8CBE;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path><circle cx="12" cy="7" r="4"></circle></svg>
+          </div>
+          <h3 class="vh-title">Professional Identity</h3>
+          <p class="vh-desc">Verify your email via Gravatar.</p>
+          <div class="vh-form" id="form-gravatar">
+            <input type="email" id="input-gravatar" class="vh-input" placeholder="Enter Professional Email">
+            <button class="btn btn-outline vh-btn" id="btn-gravatar">Verify</button>
+          </div>
+          <div class="vh-status" id="status-gravatar"></div>
+        </div>
+
+        <!-- Open Badge Verification -->
+        <div class="vh-card card" id="vh-badge">
+          <div class="vh-icon" style="color:#FFD700;">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
+          </div>
+          <h3 class="vh-title">Open Badges</h3>
+          <p class="vh-desc">Upload a valid Badge JSON file.</p>
+          <div class="vh-form" id="form-badge">
+            <input type="file" id="input-badge" class="vh-input" accept=".json" style="font-size: 0.8rem; padding: 5px;">
+            <button class="btn btn-outline vh-btn" id="btn-badge">Upload</button>
+          </div>
+          <div class="vh-status" id="status-badge"></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- VERIFIED CREDENTIALS -->
+    <section id="credentials" class="dash-section">
+      <div class="creds-header">
+        <div>
+          <div class="section-label">Verified Credentials</div>
+          <h2 class="section-title" style="font-size:1.4rem;margin-bottom:0;">0 credentials</h2>
+        </div>
+        <button class="btn btn-outline" style="padding:10px 18px;font-size:0.85rem;" id="add-cred-btn">
+          + Add Credential
+        </button>
+      </div>
+      
+      <!-- Empty State -->
+      <div class="card" style="text-align:center; padding: 40px; color: var(--text-muted);">
+        <p>No verified credentials yet.</p>
+        <p style="font-size: 0.85rem; margin-top: 8px;">Use the Verification Hub to add them!</p>
+      </div>
+    </section>
+
+    <!-- ACTIVITY TIMELINE -->
+    <section id="activity" class="dash-section">
+      <div class="section-label">Recent Activity</div>
+      <div class="timeline" id="activity-timeline">
+        <!-- Empty State -->
+        <div class="card" style="text-align:center; padding: 20px; color: var(--text-muted); margin-left: 10px;">
+          <p>No recent activity.</p>
+        </div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div class="toast" id="toast">
+  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#00FFFF" stroke-width="2"><path d="M9 11l3 3L22 4"/></svg>
+  <span id="toast-msg">Link copied to clipboard!</span>
+</div>
+
+<script src="particles.js"></script>
+<script src="dashboard.js"></script>
+</body>
+</html>

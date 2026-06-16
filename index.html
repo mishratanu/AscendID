@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AscendID — Talent Exists. Trust Doesn't.</title>
+  <meta name="description" content="AscendID is an AI-powered student credential verification platform. Verify academic achievements, internships, and skills with our Digital Passport system." />
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="landing.css" />
+</head>
+<body>
+
+<canvas id="bg-canvas"></canvas>
+
+<!-- ══ NAVBAR ══ -->
+<nav class="navbar" id="navbar">
+  <a href="index.html" class="nav-logo">
+    <svg class="nav-logo-icon" viewBox="0 0 36 36" fill="none">
+      <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" fill="none" stroke="#00FFFF" stroke-width="1.5"/>
+      <polygon points="18,7 29,13 29,23 18,29 7,23 7,13" fill="none" stroke="#FFD700" stroke-width="1"/>
+      <circle cx="18" cy="18" r="5" fill="none" stroke="#00FFFF" stroke-width="1.5"/>
+      <line x1="18" y1="7" x2="18" y2="13" stroke="#00FFFF" stroke-width="1"/>
+      <line x1="18" y1="23" x2="18" y2="29" stroke="#00FFFF" stroke-width="1"/>
+      <line x1="7" y1="13" x2="12" y2="16" stroke="#00FFFF" stroke-width="1"/>
+      <line x1="24" y1="20" x2="29" y2="23" stroke="#00FFFF" stroke-width="1"/>
+      <line x1="29" y1="13" x2="24" y2="16" stroke="#00FFFF" stroke-width="1"/>
+      <line x1="12" y1="20" x2="7" y2="23" stroke="#00FFFF" stroke-width="1"/>
+    </svg>
+    <span class="nav-logo-text">ASCENDID</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#features">Features</a></li>
+    <li><a href="#how-it-works">How It Works</a></li>
+    <li><a href="#trust">Trust Score</a></li>
+    <li><a href="#stats">Stats</a></li>
+    <li><a href="dashboard.html" class="nav-cta">Launch Dashboard →</a></li>
+  </ul>
+</nav>
+
+<!-- ══ HERO ══ -->
+<section class="hero section" id="hero">
+  <div class="hero-grid-bg"></div>
+  <div class="container">
+    <div class="hero-content">
+      <div class="hero-badge">
+        <span class="live-dot"></span>
+        <span>AI Verification Active · 12,847 credentials verified today</span>
+      </div>
+      <h1 class="hero-title font-orbitron">
+        <span class="title-talent">Talent Exists.</span>
+        <br/>
+        <span class="title-trust">Trust Doesn't.</span>
+      </h1>
+      <p class="hero-subtitle">
+        AscendID transforms how students prove their worth. Our AI-powered Digital Passport 
+        verifies hackathon wins, internships, and skills — giving your achievements 
+        the credibility they deserve.
+      </p>
+      <div class="hero-actions">
+        <a href="dashboard.html" class="btn btn-primary" id="hero-cta-primary">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+          Get Your Digital Passport
+        </a>
+        <a href="#features" class="btn btn-outline" id="hero-cta-secondary">
+          See How It Works
+        </a>
+      </div>
+      <div class="hero-trust-strip">
+        <div class="trust-item">
+          <span class="trust-num">98.7%</span>
+          <span class="trust-label">Verification Accuracy</span>
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <span class="trust-num">240K+</span>
+          <span class="trust-label">Students Verified</span>
+        </div>
+        <div class="trust-sep"></div>
+        <div class="trust-item">
+          <span class="trust-num">1,500+</span>
+          <span class="trust-label">Partner Institutions</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Floating Passport Preview -->
+    <div class="hero-visual" id="hero-visual">
+      <div class="passport-float">
+        <div class="passport-scan-line"></div>
+        <div class="passport-header">
+          <div class="ph-left">
+            <span class="badge badge-green">
+              <span class="live-dot" style="width:6px;height:6px;"></span>
+              VERIFIED
+            </span>
+            <p class="ph-label font-orbitron">DIGITAL PASSPORT</p>
+          </div>
+          <svg width="32" height="32" viewBox="0 0 36 36" fill="none">
+            <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" fill="none" stroke="#00FFFF" stroke-width="1.5"/>
+            <circle cx="18" cy="18" r="5" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <div class="passport-avatar-row">
+          <div class="passport-avatar">
+            <svg width="40" height="40" viewBox="0 0 40 40">
+              <circle cx="20" cy="15" r="8" fill="#00FFFF" opacity="0.3"/>
+              <ellipse cx="20" cy="35" rx="13" ry="8" fill="#00FFFF" opacity="0.2"/>
+            </svg>
+            <div class="avatar-ring"></div>
+          </div>
+          <div class="passport-id-info">
+            <p class="pid-name">Arjun Sharma</p>
+            <p class="pid-sub">B.Tech CSE · IIT Bombay</p>
+            <p class="pid-id font-orbitron">AID-2024-0347</p>
+          </div>
+        </div>
+        <div class="passport-score-row">
+          <div class="score-ring-wrap">
+            <svg class="score-ring" viewBox="0 0 100 100" width="80" height="80">
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#1a1a2e" stroke-width="8"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#00FFFF" stroke-width="8"
+                stroke-dasharray="226" stroke-dashoffset="22.6" stroke-linecap="round"
+                transform="rotate(-90 50 50)"/>
+              <circle cx="50" cy="50" r="40" fill="none" stroke="#FFD700" stroke-width="3"
+                stroke-dasharray="226" stroke-dashoffset="22.6" stroke-linecap="round"
+                transform="rotate(-90 50 50)" opacity="0.4"/>
+            </svg>
+            <div class="score-inner">
+              <span class="score-val">9.8</span>
+              <span class="score-max">/10</span>
+            </div>
+          </div>
+          <div class="score-info">
+            <p class="si-label">AI Trust Score</p>
+            <p class="si-desc">Top 2% globally</p>
+            <div class="si-bars">
+              <div class="si-bar-row"><span>Academic</span><div class="si-bar"><div style="width:96%"></div></div></div>
+              <div class="si-bar-row"><span>Skills</span><div class="si-bar"><div style="width:92%"></div></div></div>
+              <div class="si-bar-row"><span>Projects</span><div class="si-bar"><div style="width:98%"></div></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="passport-creds-mini">
+          <div class="pcm-item"><span class="pcm-icon">🏆</span><span>Hackathon Winner</span></div>
+          <div class="pcm-item"><span class="pcm-icon">🏢</span><span>Google Internship</span></div>
+          <div class="pcm-item"><span class="pcm-icon">🎯</span><span>AWS Certified</span></div>
+        </div>
+        <div class="passport-qr">
+          <div class="qr-grid" id="qr-grid"></div>
+          <div class="qr-label font-orbitron">SCAN TO VERIFY</div>
+        </div>
+      </div>
+      <div class="float-ring ring-1"></div>
+      <div class="float-ring ring-2"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FEATURES ══ -->
+<section class="section" id="features">
+  <div class="glow-divider"></div>
+  <div class="container">
+    <div class="section-header">
+      <div class="section-label">Core Capabilities</div>
+      <h2 class="section-title">Everything You Need to <span class="highlight-cyan">Prove Your Worth</span></h2>
+      <p class="section-desc">A complete AI-powered verification ecosystem built for the next generation of talent.</p>
+    </div>
+    <div class="features-grid" id="features-grid">
+
+      <div class="feat-card feat-card--large card" id="feat-ai">
+        <div class="feat-icon feat-icon--cyan">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#00FFFF" stroke-width="1.5"><path d="M12 2a10 10 0 1 0 10 10"/><path d="M12 6v6l4 2"/><circle cx="19" cy="5" r="3" fill="#00FFFF" opacity="0.3" stroke="#00FFFF"/></svg>
+        </div>
+        <h3 class="feat-title">AI Trust Score Engine</h3>
+        <p class="feat-desc">Our proprietary ML model cross-references 47+ data points across academic records, project contributions, and live skill assessments to generate a tamper-proof Trust Score.</p>
+        <div class="feat-metric">
+          <span class="fm-val" data-target="98.7">0</span><span class="fm-unit">%</span>
+          <span class="fm-label">accuracy rate</span>
+        </div>
+        <div class="feat-bg-icon">🤖</div>
+      </div>
+
+      <div class="feat-card card" id="feat-passport">
+        <div class="feat-icon feat-icon--gold">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M8 10h8M8 14h5"/><circle cx="8" cy="7" r="1" fill="#FFD700"/></svg>
+        </div>
+        <h3 class="feat-title">Digital Passport</h3>
+        <p class="feat-desc">A living credential document that grows with every achievement. QR-verified, blockchain-anchored.</p>
+      </div>
+
+      <div class="feat-card card" id="feat-instant">
+        <div class="feat-icon feat-icon--cyan">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00FFFF" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </div>
+        <h3 class="feat-title">Instant Verification</h3>
+        <p class="feat-desc">Recruiters get real-time credential verification in under 3 seconds — no manual HR calls needed.</p>
+      </div>
+
+      <div class="feat-card card" id="feat-blockchain">
+        <div class="feat-icon feat-icon--gold">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5"><rect x="2" y="7" width="6" height="10" rx="1"/><rect x="9" y="4" width="6" height="16" rx="1"/><rect x="16" y="9" width="6" height="8" rx="1"/><path d="M8 12h1M15 12h1"/></svg>
+        </div>
+        <h3 class="feat-title">Blockchain-Anchored</h3>
+        <p class="feat-desc">Credentials are immutably stored on a distributed ledger. Fraud-proof by design, permanent by nature.</p>
+      </div>
+
+      <div class="feat-card card" id="feat-privacy">
+        <div class="feat-icon feat-icon--cyan">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#00FFFF" stroke-width="1.5"><path d="M12 2L3 7v7c0 4.4 3.8 8.4 9 9.9 5.2-1.5 9-5.5 9-9.9V7L12 2z"/><path d="M9 12l2 2 4-4"/></svg>
+        </div>
+        <h3 class="feat-title">Student-First Privacy</h3>
+        <p class="feat-desc">You control what employers see. Selective disclosure powered by zero-knowledge proofs.</p>
+      </div>
+
+      <div class="feat-card card" id="feat-network">
+        <div class="feat-icon feat-icon--gold">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FFD700" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><circle cx="4" cy="6" r="2"/><circle cx="20" cy="6" r="2"/><circle cx="4" cy="18" r="2"/><circle cx="20" cy="18" r="2"/><path d="M6 6l4 4M14 14l4 4M18 6l-4 4M10 14l-4 4"/></svg>
+        </div>
+        <h3 class="feat-title">1,500+ Partner Network</h3>
+        <p class="feat-desc">Universities, bootcamps, and Fortune 500 companies pre-integrated for zero-friction verification.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ══ HOW IT WORKS ══ -->
+<section class="section" id="how-it-works">
+  <div class="container">
+    <div class="section-header center">
+      <div class="section-label">Process</div>
+      <h2 class="section-title">From Achievement to <span class="highlight-gold">Verified Proof</span></h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-item">
+        <div class="step-num font-orbitron">01</div>
+        <div class="step-icon">📤</div>
+        <h4 class="step-title">Submit Credentials</h4>
+        <p class="step-desc">Upload certificates, transcripts, and project links. Our AI extracts and parses the data automatically.</p>
+      </div>
+      <div class="step-connector"><div class="step-line"></div><div class="step-arrow">→</div></div>
+      <div class="step-item">
+        <div class="step-num font-orbitron">02</div>
+        <div class="step-icon">🤖</div>
+        <h4 class="step-title">AI Analyzes & Scores</h4>
+        <p class="step-desc">The Trust Score Engine validates each credential against issuer records and computes your trust index.</p>
+      </div>
+      <div class="step-connector"><div class="step-line"></div><div class="step-arrow">→</div></div>
+      <div class="step-item">
+        <div class="step-num font-orbitron">03</div>
+        <div class="step-icon">🛡️</div>
+        <h4 class="step-title">Passport Issued</h4>
+        <p class="step-desc">Receive your tamper-proof Digital Passport anchored to the blockchain with a unique QR verification link.</p>
+      </div>
+      <div class="step-connector"><div class="step-line"></div><div class="step-arrow">→</div></div>
+      <div class="step-item">
+        <div class="step-num font-orbitron">04</div>
+        <div class="step-icon">🚀</div>
+        <h4 class="step-title">Share & Get Hired</h4>
+        <p class="step-desc">Share your live passport link with recruiters. They verify in 3 seconds — no calls, no delays.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ STATS ══ -->
+<section class="section stats-section" id="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-block" id="stat-1">
+        <div class="stat-num font-orbitron"><span class="count" data-target="240">0</span>K+</div>
+        <div class="stat-label">Students Verified</div>
+        <div class="stat-bar"><div class="stat-fill" style="width: 80%;"></div></div>
+      </div>
+      <div class="stat-block" id="stat-2">
+        <div class="stat-num font-orbitron"><span class="count" data-target="1500">0</span>+</div>
+        <div class="stat-label">Partner Institutions</div>
+        <div class="stat-bar"><div class="stat-fill stat-fill--gold" style="width: 60%;"></div></div>
+      </div>
+      <div class="stat-block" id="stat-3">
+        <div class="stat-num font-orbitron"><span class="count" data-target="3">0</span>sec</div>
+        <div class="stat-label">Avg. Verification Time</div>
+        <div class="stat-bar"><div class="stat-fill" style="width: 95%;"></div></div>
+      </div>
+      <div class="stat-block" id="stat-4">
+        <div class="stat-num font-orbitron"><span class="count" data-target="98">0</span>.7%</div>
+        <div class="stat-label">AI Accuracy Rate</div>
+        <div class="stat-bar"><div class="stat-fill stat-fill--gold" style="width: 98%;"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ TRUST SECTION ══ -->
+<section class="section trust-section" id="trust">
+  <div class="glow-divider"></div>
+  <div class="container">
+    <div class="trust-inner">
+      <div class="trust-left">
+        <div class="section-label">Why AscendID</div>
+        <h2 class="section-title">The Credential Crisis <span class="highlight-cyan">Is Real</span></h2>
+        <p class="section-desc" style="margin-bottom: 32px;">
+          72% of recruiters report encountering fraudulent credentials. Students with genuine achievements get buried under noise. AscendID fixes this — permanently.
+        </p>
+        <div class="trust-points">
+          <div class="tp-item">
+            <div class="tp-dot"></div>
+            <div><strong>For Students</strong> — Get the credibility your real achievements deserve</div>
+          </div>
+          <div class="tp-item">
+            <div class="tp-dot tp-dot--gold"></div>
+            <div><strong>For Recruiters</strong> — Hire with confidence, eliminate credential fraud</div>
+          </div>
+          <div class="tp-item">
+            <div class="tp-dot"></div>
+            <div><strong>For Institutions</strong> — Protect your brand from diploma mills</div>
+          </div>
+        </div>
+        <a href="dashboard.html" class="btn btn-primary" id="trust-cta" style="margin-top: 32px;">
+          Start Verifying Free →
+        </a>
+      </div>
+      <div class="trust-right">
+        <div class="fraud-card card">
+          <div class="fraud-header">
+            <span class="badge badge-gold">⚠ INDUSTRY PROBLEM</span>
+          </div>
+          <div class="fraud-stats">
+            <div class="fs-row">
+              <span class="fs-label">Credential fraud reported</span>
+              <span class="fs-val" style="color: #ff4444;">72%</span>
+            </div>
+            <div class="fraud-bar-wrap">
+              <div class="fraud-bar"><div class="fraud-fill" style="width: 72%; background: #ff4444;"></div></div>
+            </div>
+            <div class="fs-row" style="margin-top: 20px;">
+              <span class="fs-label">Recruiters verify manually</span>
+              <span class="fs-val" style="color: #ff8c00;">68%</span>
+            </div>
+            <div class="fraud-bar-wrap">
+              <div class="fraud-bar"><div class="fraud-fill" style="width: 68%; background: #ff8c00;"></div></div>
+            </div>
+            <div class="fs-row" style="margin-top: 20px;">
+              <span class="fs-label">With AscendID verification</span>
+              <span class="fs-val" style="color: var(--cyan);">98.7%</span>
+            </div>
+            <div class="fraud-bar-wrap">
+              <div class="fraud-bar"><div class="fraud-fill" style="width: 98.7%;"></div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ CTA BANNER ══ -->
+<section class="section cta-banner-section">
+  <div class="container">
+    <div class="cta-banner card">
+      <div class="cta-banner-glow"></div>
+      <div class="cta-banner-content">
+        <h2 class="font-orbitron" style="font-size: clamp(1.4rem, 3vw, 2rem); margin-bottom: 12px;">
+          Your Talent is <span style="color: var(--gold);">Real.</span><br/>
+          Make the World <span style="color: var(--cyan);">Believe It.</span>
+        </h2>
+        <p style="color: var(--text-muted); margin-bottom: 28px; max-width: 480px; margin-left: auto; margin-right: auto;">
+          Join 240,000+ students who've unlocked their verified Digital Passport and landed their dream roles.
+        </p>
+        <div style="display: flex; gap: 16px; justify-content: center; flex-wrap: wrap;">
+          <a href="dashboard.html" class="btn btn-primary" id="cta-dashboard">Get Your Passport →</a>
+          <a href="#features" class="btn btn-outline" id="cta-learn">Explore Features</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ FOOTER ══ -->
+<footer class="footer">
+  <div class="footer-inner">
+    <div class="nav-logo">
+      <svg width="24" height="24" viewBox="0 0 36 36" fill="none">
+        <polygon points="18,2 34,10 34,26 18,34 2,26 2,10" fill="none" stroke="#00FFFF" stroke-width="1.5"/>
+        <circle cx="18" cy="18" r="5" fill="none" stroke="#FFD700" stroke-width="1.5"/>
+      </svg>
+      <span class="nav-logo-text" style="font-size: 1rem;">ASCENDID</span>
+    </div>
+    <p class="footer-copy">© 2024 <span>AscendID</span>. All credentials verified. All rights reserved.</p>
+    <div style="display: flex; gap: 20px;">
+      <a href="#" style="color: var(--text-muted); font-size: 0.82rem; text-decoration: none;">Privacy</a>
+      <a href="#" style="color: var(--text-muted); font-size: 0.82rem; text-decoration: none;">Terms</a>
+      <a href="#" style="color: var(--text-muted); font-size: 0.82rem; text-decoration: none;">Contact</a>
+    </div>
+  </div>
+</footer>
+
+<script src="particles.js"></script>
+<script src="landing.js"></script>
+</body>
+</html>
